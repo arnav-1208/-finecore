@@ -16,11 +16,6 @@
           property: connectionString
       - key: FRONTEND_URL
         value: https://fincore-frontend.onrender.com
-      - key: PUBLIC_API_URL
-        fromService:
-          type: web
-          name: fincore-backend
-          envVarKey: RENDER_EXTERNAL_URL
 
   - type: web
     name: fincore-frontend
@@ -36,7 +31,7 @@
         fromService:
           type: web
           name: fincore-backend
-          envVarKey: PUBLIC_API_URL
+          property: host
 
   - type: web
     name: fincore-analytics
