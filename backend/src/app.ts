@@ -14,6 +14,8 @@ app.use(express.urlencoded({ extended: true }));
 // CORS
 const allowedOrigins = new Set<string>([
   'http://localhost:3000',
+  'http://localhost:3002',
+  'http://localhost:3003',
 ]);
 
 if (process.env.FRONTEND_URL) {

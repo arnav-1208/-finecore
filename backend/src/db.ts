@@ -1,4 +1,5 @@
-﻿import { Pool } from 'pg';
+﻿
+import { Pool } from 'pg';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -20,10 +21,16 @@ const connectionString =
 export const pool = new Pool({
   connectionString,
   max: Number(process.env.PGPOOL_MAX || 10),
+
+  // SSL enabled for Render PostgreSQL
+  ssl: databaseUrl
+    ? { rejectUnauthorized: false }
+    : undefined,
 });
 
 export async function verifyConnection(): Promise<boolean> {
   const client = await pool.connect();
+
   try {
     await client.query('SELECT 1');
     return true;
