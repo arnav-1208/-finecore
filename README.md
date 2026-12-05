@@ -477,6 +477,6 @@ No real funds, banking credentials, or actual payment transactions are involved.
 
 ## Repository
 
-**GitHub:** https://github.com/Anil123-eng/FinCore
+**GitHub:** (https://github.com/arnav-1208/-finecore)
 
 **Project:** FinCore — Digital Wallet, Ledger & Payment Processing Platform
