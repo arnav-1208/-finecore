@@ -1,7 +1,4 @@
-# Render Blueprint for FinCore (Sections 1-8)
-# Free plans only. Set no secrets here; the database connection is injected
-# from the managed PostgreSQL instance via fromDatabase.
-services:
+﻿services:
   - type: web
     name: fincore-backend
     runtime: node
@@ -17,6 +14,13 @@ services:
         fromDatabase:
           name: fincore-db
           property: connectionString
+      - key: FRONTEND_URL
+        value: https://fincore-frontend.onrender.com
+      - key: PUBLIC_API_URL
+        fromService:
+          type: web
+          name: fincore-backend
+          envVarKey: RENDER_EXTERNAL_URL
 
   - type: web
     name: fincore-frontend
@@ -32,7 +36,7 @@ services:
         fromService:
           type: web
           name: fincore-backend
-          property: host
+          envVarKey: PUBLIC_API_URL
 
   - type: web
     name: fincore-analytics

@@ -12,10 +12,22 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // CORS
+const allowedOrigins = new Set<string>([
+  'http://localhost:3000',
+]);
+
+if (process.env.FRONTEND_URL) {
+  const frontendUrl = process.env.FRONTEND_URL.startsWith('http')
+    ? process.env.FRONTEND_URL
+    : `https://${process.env.FRONTEND_URL}`;
+
+  allowedOrigins.add(new URL(frontendUrl).origin);
+}
+
 app.use((req: Request, res: Response, next: NextFunction) => {
   const origin = req.headers.origin;
 
-  if (origin) {
+  if (origin && allowedOrigins.has(origin)) {
     res.setHeader('Access-Control-Allow-Origin', origin);
   }
 
